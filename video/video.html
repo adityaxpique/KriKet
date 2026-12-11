@@ -66,7 +66,7 @@ body { font-family: var(--font); color: var(--whites); }
 .avb { height: 760px; width: auto; filter: drop-shadow(0 16px 10px rgba(0,0,0,.35)); transform-origin: 50% 100%; }
 #av1b { left: 0; top: 1060px; } #av2b { right: 10px; top: 1060px; }
 #s3-couple { height: 640px; width: auto; left: 0; right: 0; margin: 0 auto; top: 1250px; filter: drop-shadow(0 16px 10px rgba(0,0,0,.35)); transform-origin: 50% 100%; }
-#hands { height: 600px; width: auto; left: 0; right: 0; margin: 0 auto; top: 1330px; filter: drop-shadow(0 16px 10px rgba(0,0,0,.35)); transform-origin: 50% 100%; }
+#hands { height: 570px; width: auto; left: 0; right: 0; margin: 0 auto; top: 1350px; filter: drop-shadow(0 16px 10px rgba(0,0,0,.35)); transform-origin: 50% 100%; }
 
 /* scene 2: the over */
 .league { font-family: var(--plate); font-weight: 600; font-size: 34px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
@@ -165,6 +165,7 @@ canvas#confetti { position: absolute; inset: 0; }
 .cta { display: inline-flex; align-items: baseline; gap: 16px; background: var(--whites); color: var(--ball); padding: 26px 54px; border-radius: 80px; font-family: var(--plate); font-weight: 600; font-size: 46px; letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 10px 0 var(--ball2); }
 .cta small { font-size: 28px; letter-spacing: .1em; }
 .bighash { font-family: var(--poster); font-size: 270px; line-height: 1; text-shadow: 0 14px 0 var(--ball2); }
+.url { font-family: var(--plate); font-weight: 600; font-size: 44px; letter-spacing: .04em; color: var(--gold); }
 .note { font-family: var(--plate); font-weight: 500; font-size: 28px; letter-spacing: .14em; text-transform: uppercase; color: #ffd7dd; }
 .cav { height: 520px; width: auto; transform-origin: 50% 100%; filter: drop-shadow(0 12px 8px rgba(0,0,0,.35)); }
 #cav1 { left: 120px; top: 1390px; } #cav2 { right: 120px; top: 1390px; }
@@ -271,10 +272,11 @@ canvas#confetti { position: absolute; inset: 0; }
     <p class="el center h2" id="s7-a" style="top:230px">You've been</p>
     <p class="el center h2" id="s7-b" style="top:370px"><em style="font-size:1.25em">selected</em></p>
     <div class="el center" id="s7-cta" style="top:640px"><span class="cta">Join the squad <small>(RSVP)</small></span></div>
-    <p class="el center note" id="s7-note" style="top:790px">RSVP · schedule · dress code: on the invite link</p>
-    <p class="el center bighash" id="s7-hash" style="top:880px"></p>
-    <p class="el center kicker" id="s7-see" style="top:1180px;color:#ffd7dd">See you at the Final</p>
-    <div class="el sp-row" id="s7-sp" style="left:0;right:0;top:1240px"></div>
+    <p class="el center note" id="s7-note" style="top:780px">RSVP · schedule · dress code at</p>
+    <p class="el center url" id="s7-url" style="top:826px"></p>
+    <p class="el center bighash" id="s7-hash" style="top:900px"></p>
+    <p class="el center kicker" id="s7-see" style="top:1196px;color:#ffd7dd">See you at the Final</p>
+    <div class="el sp-row" id="s7-sp" style="left:0;right:0;top:1252px"></div>
     <img class="el" id="hands" alt="">
   </div>
 
@@ -345,6 +347,7 @@ canvas#confetti { position: absolute; inset: 0; }
   $('sb-target').innerHTML = [('0' + M.d).slice(-2), ('0' + (M.m + 1)).slice(-2), String(M.y).slice(-2)].map(function (n) { return '<span class="pl">' + n + '</span>'; }).join('<span class="sep">·</span>');
   $('sb-ground').textContent = C.venue || C.ground;
   $('s7-hash').textContent = C.hashtag || '';
+  $('s7-url').textContent = (C.siteUrl || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
   $('s6-under').textContent = 'Play starts ' + F0.d + ' ' + MON[F0.m];
 
   /* ---------- timing helpers ---------- */
@@ -509,7 +512,7 @@ canvas#confetti { position: absolute; inset: 0; }
     if (s7 > 0) {
       rise('s7-a', t, 41.2, .5, 80);
       var sk = eBack(lin(t, 41.6, 42.1)); set('s7-b', clamp(lin(t, 41.6, 41.8)), 0, 0, .3 + .7 * sk, 0);
-      pop('s7-cta', t, 42.2, .5); rise('s7-note', t, 42.5, .5, 20);
+      pop('s7-cta', t, 42.2, .5); rise('s7-note', t, 42.5, .5, 20); rise('s7-url', t, 42.65, .5, 20);
       var hk2 = lin(t, CUES.hash - .2, CUES.hash + .25); set('s7-hash', clamp(hk2 * 3), 0, 0, hk2 <= 0 ? 2.5 : 2.5 - 1.5 * eBack(hk2));
       rise('s7-see', t, 43.4, .5, 20); rise('s7-sp', t, 43.7, .6, 30);
       var hk3 = eBack(lin(t, 43.9, 44.6)), bob = t > 44.6 ? Math.abs(Math.sin((t - 44.6) * 3.2)) * -18 : 0;
