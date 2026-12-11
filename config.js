@@ -1,6 +1,6 @@
 // ============================================================================
 //  THE KRIKET LEAGUE: everything you need to change lives in this file.
-//  The live invite: https://adityaxpique.github.io/KriKet/
+//  The live invite: https://kriket-three.vercel.app/
 // ============================================================================
 window.INVITE = {
   league: "The Kriket League",
@@ -24,7 +24,7 @@ window.INVITE = {
   mainDateLabel: "31 Jan 2027",
   ground: "The Wild Crest, Jim Corbett",
   format: "3-Day Test · Unlimited fun",
-  siteUrl: "https://adityaxpique.github.io/KriKet/",
+  siteUrl: "https://kriket-three.vercel.app/",
 
   // the partnership counter on the scoreboard counts days from here
   partnershipSince: "2023-05-01",

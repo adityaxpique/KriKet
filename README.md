@@ -2,6 +2,8 @@
 
 A cricket-themed wedding invite: **The Kriket League · The Final**, 29–31 January 2027 at The Wild Crest, Jim Corbett.
 
+**Live:** https://kriket-three.vercel.app/
+
 ## The website
 
 Plain HTML, CSS and JavaScript, with no build step. Open `index.html` in a browser, or host the folder anywhere that serves static files.
