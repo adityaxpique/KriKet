@@ -10,6 +10,7 @@ window.INVITE = {
   // avatar = standing pose; action = bowling / batting pose used in the opening animation
   p1: { name: "Niket",   avatar: "assets/niket.webp",   action: "assets/niket-bowl.webp",  whatsapp: "918126438877" },
   p2: { name: "Krishna", avatar: "assets/krishna.webp", action: "assets/krishna-bat.webp", whatsapp: "919771882431" },
+  music: "assets/music.mp3",             // background music; starts on the guest's first tap. "" to switch off
   together: "assets/couple.webp",        // arm in arm: closing section
   selected: "assets/handshake.webp",     // the handshake: "You've been selected" (RSVP)
 

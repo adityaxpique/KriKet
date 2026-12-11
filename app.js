@@ -282,4 +282,58 @@
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: .1 }) : null;
   $$('.rise').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
+
+  /* ---------- background music ----------
+     Browsers block sound until the guest interacts, so the music starts on their first tap, click or key press
+     anywhere on the page. The button pauses/resumes it; switching it off is remembered on this device. */
+  var bgm = $('.bgm'), music = $('.music'), mBtn = $('.music-btn');
+  if (bgm && music && C.music) {
+    bgm.src = C.music;
+    music.hidden = false;
+    var VOL = .5, fadeId = 0, resumeOnShow = false, muted = false;
+    try { muted = localStorage.getItem('kriket-music') === 'off'; } catch (e) {}
+    if (muted) music.classList.add('muted');
+    function fade(to, ms, done) {
+      clearInterval(fadeId);
+      var from = bgm.volume, t0 = performance.now();
+      fadeId = setInterval(function () {
+        var k = Math.min(1, (performance.now() - t0) / ms);
+        try { bgm.volume = from + (to - from) * k; } catch (e) {}   // iOS ignores volume; that's fine
+        if (k >= 1) { clearInterval(fadeId); if (done) done(); }
+      }, 30);
+    }
+    function show(on) {
+      music.classList.toggle('on', on);
+      mBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      mBtn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
+    }
+    function start() {
+      try { bgm.volume = 0; } catch (e) {}
+      var p = bgm.play();
+      if (p && p.then) p.then(function () { show(true); fade(VOL, 1500); }).catch(function () { show(false); });
+      else { show(true); fade(VOL, 1500); }
+    }
+    function stop() { show(false); fade(0, 400, function () { bgm.pause(); }); }
+    function setMuted(m) {
+      muted = m; music.classList.toggle('muted', m);
+      try { localStorage.setItem('kriket-music', m ? 'off' : 'on'); } catch (e) {}
+    }
+    mBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (bgm.paused) { setMuted(false); start(); } else { setMuted(true); stop(); }
+    });
+    // first interaction anywhere starts it (unless the guest switched it off before)
+    function firstTouch(e) {
+      if (e.target.closest && e.target.closest('.music')) return;
+      ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { document.removeEventListener(ev, firstTouch, true); });
+      if (!muted && bgm.paused) start();
+    }
+    ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { document.addEventListener(ev, firstTouch, true); });
+    setTimeout(function () { music.classList.add('hint-gone'); }, 6000);
+    // quiet while the tab or app is in the background
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { if (!bgm.paused) { resumeOnShow = true; bgm.pause(); show(false); } }
+      else if (resumeOnShow) { resumeOnShow = false; start(); }
+    });
+  }
 })();

@@ -247,6 +247,16 @@
 </main>
 
 <canvas class="confetti" aria-hidden="true"></canvas>
+
+<!-- background music: browsers only allow sound after the guest's first tap, so it starts then -->
+<audio class="bgm" loop preload="metadata"></audio>
+<div class="music" hidden>
+  <span class="music-hint">♪ Tap for music</span>
+  <button type="button" class="music-btn" aria-pressed="false" aria-label="Play music">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <svg class="note" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5l11-2v12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.5" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.5" fill="currentColor"/></svg>
+  </button>
+</div>
 <script src="config.js"></script>
 <script src="logos.js"></script>
 <script src="app.js"></script>
